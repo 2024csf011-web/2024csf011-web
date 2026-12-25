@@ -1,32 +1,41 @@
 # Amanullah Mukhtiar
 
-**Full-stack developer · Computer Science student at Multan University of Science and Technology**
+**Full-stack developer · Node.js, Express, MySQL & JavaScript**
 
-I build tools for students who need to navigate university policies, correct records and plan their semester. I work with JavaScript, Node.js, Express and MySQL, and use Python to check the calculations behind my planning tools.
+I build web portals where people submit requests, staff manage cases and both sides can track progress. I also build multilingual assistants that help people turn a question into a draft they can review.
 
-[LinkedIn](https://www.linkedin.com/in/amanullah-surbana-488597322/) · [Published AI skills](https://www.agensi.io/creators/amanullah-mukhtiar)
+[**Discuss a project on LinkedIn**](https://www.linkedin.com/in/amanullah-surbana-488597322/) · [Explore my code](https://github.com/2024csf011-web/SLRAIMS) · [Published tools](https://www.agensi.io/creators/amanullah-mukhtiar)
 
-## Featured project · SLRAIMS
+## Featured work · SLRAIMS
 
-> Meri attendance ghalat lagi hai. Mujhe kya karna chahiye?
+**A student support portal with three dashboards and guidance in English, Urdu and Roman Urdu.**
 
-A student can ask about an incorrect attendance entry in Roman Urdu, then ask for a draft without repeating the situation. The student reviews the wording before sending it. Separate dashboards let students track complaints and let officers and administrators manage them.
+A student notices an incorrect attendance record. They can ask for help in Roman Urdu, turn the same conversation into an editable correction request and decide whether to submit it. Once submitted, the student can follow the case while officers and administrators work from their own dashboards.
 
-[Explore the code and screenshots](https://github.com/2024csf011-web/SLRAIMS) · [Try the web app with fictional details](https://slraims-production.up.railway.app)
+[**Open the demo**](https://slraims-production.up.railway.app) · [View screenshots without signing in](https://github.com/2024csf011-web/SLRAIMS#try-the-assistant) · [Read the setup guide](https://github.com/2024csf011-web/SLRAIMS#run-locally)
 
-## Two tools built from the same project
+### Engineering decisions
 
-| Tool | What it helps you do |
+| Design question | Implementation |
 | --- | --- |
-| [Student Rights Assistant](https://www.agensi.io/skills/slraims-student-rights-assistant) | Turn a question into a correction request or follow-up, with a checklist of evidence to gather. |
-| [Semester Planner](https://www.agensi.io/skills/slraims-semester-planner-attendance-exam-calculator) | Compare attendance scenarios and calculate the final exam score needed for a target grade. |
+| How can students see only their own records? | The [complaint lookup](https://github.com/2024csf011-web/SLRAIMS/blob/main/routes/complaints.js#L315-L356) checks both the case ID and the authenticated student's ID. |
+| What happens when the AI service is unavailable? | The [assistant](https://github.com/2024csf011-web/SLRAIMS/blob/main/routes/slr-guide.cjs) can fall back to predefined guidance. The student controls submission. |
+| How can users keep a record of a request? | [Express routes](https://github.com/2024csf011-web/SLRAIMS/blob/main/routes/advanced.js) serve case history, notifications and downloadable PDF receipts. |
 
-Both support English, Urdu and Roman Urdu.
+## Published tools
 
-### A calculation worth checking
+- [**Student Rights Assistant**](https://www.agensi.io/skills/slraims-student-rights-assistant) turns an academic issue into a draft and a checklist of supporting evidence.
+- [**Semester Planner**](https://www.agensi.io/skills/slraims-semester-planner-attendance-exam-calculator) calculates attendance and exam targets. An optional Python checker uses exact fractions to avoid rounding too early.
 
-If you attended **17 of 24** classes and have **8 left**, how many more do you need for 75% attendance?
+<details>
+<summary>Why the planner gives two answers to one attendance question</summary>
 
-Four consecutive classes get you to 21/28, exactly 75%. But the semester ends at 32 classes, so you need 24 attendances in total. That means **7 of the last 8**. The planner shows both answers so students can distinguish reaching a target today from finishing the term at or above the threshold.
+A student has attended 17 of 24 classes, with eight left. Four consecutive classes bring them to 21/28, or 75%. But the term ends at 32 classes. To finish at 75%, they need 24 attendances in total, so they must attend **seven of the remaining eight**. The planner separates the first day they reach their goal from the result at the end of term.
 
-I welcome feedback on multilingual interfaces, edge cases in grading rules and ways to make calculations easier to verify.
+</details>
+
+## Working together
+
+I’m a Computer Science student at Multan University of Science and Technology, Pakistan. I’m interested in remote development projects and opportunities with software teams, particularly work on customer portals, REST APIs and multilingual interfaces.
+
+[**Message me on LinkedIn**](https://www.linkedin.com/in/amanullah-surbana-488597322/) with the workflow you want to improve, who uses it and where they get stuck.
